@@ -62,7 +62,7 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Host photograph */}
+          {/* Existing host photograph - unchanged */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -85,27 +85,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="bg-dark-brown px-6 py-24 text-cream md:px-12">
+      {/* Introduction - New background photograph */}
+      <section className="relative isolate overflow-hidden px-6 py-24 text-cream md:px-12 md:py-32">
+
+        {/* Background image */}
+        <div
+          className="absolute inset-0 -z-20 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('/images/host-behind-the-scenes (2).webp')",
+          }}
+        />
+
+        {/* Dark overlay */}
+        <div className="absolute inset-0 -z-10 bg-dark-brown/85" />
+
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cream/60">
+
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cream/70">
               The idea behind the conversations
             </p>
 
             <h2 className="mt-7 font-display text-4xl leading-tight md:text-6xl">
               There is always more to the story.
             </h2>
-          </div>
+          </motion.div>
 
-          <div>
-            <p className="text-base leading-8 text-cream/70">
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
+            <p className="text-base leading-8 text-cream/85">
               A job title tells us what someone does. It rarely tells us
               how they started, what they overcame, what they learned or
               what keeps them moving forward.
             </p>
 
-            <p className="mt-6 text-base leading-8 text-cream/70">
+            <p className="mt-6 text-base leading-8 text-cream/85">
               Between the Lines creates space for those conversations,
               bringing the human experiences behind professional journeys
               into focus.
@@ -113,11 +137,12 @@ export default function Home() {
 
             <Link
               to="/about"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-cream hover:text-white"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-cream transition hover:text-white"
             >
               More about us <ArrowUpRight size={16} />
             </Link>
-          </div>
+          </motion.div>
+
         </div>
       </section>
 

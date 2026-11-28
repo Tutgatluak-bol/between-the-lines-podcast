@@ -6,31 +6,61 @@ import { Link } from "react-router-dom";
 export default function Episodes() {
   return (
     <main className="bg-cream">
-      {/* Introduction */}
-      <section className="px-6 py-24 md:px-10 md:py-32">
-        <div className="mx-auto max-w-7xl">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            
+      {/* Introduction / Full Background Hero */}
+      <section className="relative isolate flex min-h-[620px] items-center overflow-hidden px-6 py-24 md:min-h-[720px] md:px-10 md:py-32">
+
+        {/* Full background image */}
+        <div
+          className="absolute inset-0 -z-20 bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/images/host-portrait-2.webp')",
+            backgroundPosition: "center 35%",
+          }}
+        />
+
+        {/* Dark overlay */}
+        <div className="absolute inset-0 -z-10 bg-dark-brown/70" />
+
+        {/* Hero content */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="mx-auto w-full max-w-7xl"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cream/80">
+            The conversations
+          </p>
+
+          <h1 className="mt-8 max-w-5xl font-display text-5xl leading-[1.12] text-cream md:text-7xl lg:text-8xl">
+            Stories worth
+            <span className="text-[#E8C9A5]"> listening to.</span>
+          </h1>
+
+          <p className="mt-8 max-w-2xl text-base leading-8 text-cream/85 md:text-lg md:leading-9">
+            Every conversation opens a window into someone's experience,
+            ideas and perspective. Explore the conversations of Between
+            the Lines.
+          </p>
+
+          <Link
+            to="/be-a-guest"
+            className="mt-9 inline-flex items-center gap-3 bg-cream px-7 py-4 text-sm font-semibold text-dark-brown transition hover:bg-white"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-coffee">
-              The conversations
-            </p>
+            Be part of a conversation
+            <ArrowUpRight size={17} />
+          </Link>
 
-            <h1 className="mt-8 max-w-5xl font-display text-5xl leading-[1.12] text-dark-brown md:text-7xl lg:text-8xl">
-              Stories worth
-              <span className="text-coffee"> listening to.</span>
-            </h1>
-
-            <p className="mt-8 max-w-2xl text-lg leading-9 text-dark-brown/65">
-              Every conversation opens a window into someone's experience,
-              ideas and perspective. Explore the conversations of Between
-              the Lines.
+          <div className="mt-12 flex items-center gap-4">
+            <span className="h-px w-12 bg-cream/60" />
+            <p className="text-xs uppercase tracking-[0.2em] text-cream/80">
+              Between the Lines Podcast
             </p>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </section>
+
 
       {/* Episode collection */}
       <section className="bg-[#EDE2D0] px-6 py-24 md:px-10 md:py-32">
