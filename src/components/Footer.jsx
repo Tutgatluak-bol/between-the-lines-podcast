@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, Phone, Mail } from "lucide-react";
 import { navigation } from "../data/navigation";
 
 export default function Footer() {
@@ -66,6 +66,14 @@ export default function Footer() {
               >
                 <Phone size={16} />
                 +211 923 482 721
+              </a>
+
+              <a
+                href="mailto:hello@betweenthelinesafrica.com"
+                className="inline-flex items-center gap-2 text-sm text-cream/65 transition hover:text-cream"
+              >
+                <Mail size={16} />
+                hello@betweenthelinesafrica.com
               </a>
 
               <a
