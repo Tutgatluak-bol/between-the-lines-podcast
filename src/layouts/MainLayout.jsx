@@ -6,14 +6,18 @@ import PageTransition from "../components/PageTransition";
 
 export default function MainLayout() {
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-cream">
+
       <Navbar />
 
-      <PageTransition>
-        <Outlet />
-      </PageTransition>
+      <main className="w-full min-w-0 flex-1">
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
+      </main>
 
       <Footer />
+
     </div>
   );
 }
